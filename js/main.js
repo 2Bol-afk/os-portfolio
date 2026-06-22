@@ -1,5 +1,6 @@
 import { startClock } from './clock.js';
 import { APPS } from './apps.js';
+import { openApp } from './window-manager.js';
 
 function makeIcon(app, base) {
   const btn = document.createElement('button');
@@ -11,7 +12,7 @@ function makeIcon(app, base) {
       `<svg class="${base}__glyph" aria-hidden="true"><use href="assets/icons.svg#icon-${app.id}"></use></svg>` +
     `</span>` +
     `<span class="${base}__label">${app.name}</span>`;
-  btn.addEventListener('click', () => console.log('open', app.id)); // wired in Task 3
+  btn.addEventListener('click', () => openApp(app.id));
   return btn;
 }
 
