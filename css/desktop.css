@@ -102,3 +102,12 @@
   .boot { transition: none; }
   .dock-icon, .desktop-icon { transition: none; }
 }
+
+@media (max-width: 767px) {
+  .desktop__icons {
+    position: absolute; inset: var(--space-lg) var(--space-md) auto var(--space-md);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg);
+  }
+  .dock { display: none; }                 /* dock hidden; icons are the launcher */
+  .menubar__menu { display: none; }        /* collapse decorative menus */
+}

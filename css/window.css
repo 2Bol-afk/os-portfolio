@@ -28,3 +28,13 @@
 .window__body { padding: var(--space-xl); overflow-y: auto; }
 
 @media (prefers-reduced-motion: reduce) { .window { animation: none; } }
+
+@media (max-width: 767px) {
+  .windows { inset: 32px 0 0 0; }
+  .window {
+    inset: 0; width: 100%; max-height: none; height: 100%;
+    border-radius: 0; border: none;
+    left: 0 !important; top: 0 !important;   /* override cascade offsets */
+  }
+  .window__bar { cursor: default; }
+}
