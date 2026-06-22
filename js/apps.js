@@ -48,10 +48,55 @@ function initProjects(root) {
   modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
 }
 
+function initContact(root) {
+  const form = root.querySelector('#contactForm');
+  const validators = {
+    cName:    { ok: v => v.trim().length >= 2,  msg: 'Please enter your name (at least 2 characters).' },
+    cEmail:   { ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), msg: 'Please enter a valid email address.' },
+    cSubject: { ok: v => v.trim().length >= 3,  msg: 'Please enter a subject (at least 3 characters).' },
+    cMessage: { ok: v => v.trim().length >= 10, msg: 'Please enter a message (at least 10 characters).' },
+  };
+  const validate = (input) => {
+    const span = input.parentElement.querySelector('.form__error');
+    const v = validators[input.id];
+    const ok = v.ok(input.value);
+    if (!ok) {
+      input.classList.add('error');
+      span.textContent = v.msg;
+      input.style.animation = 'shake 0.3s ease';
+      setTimeout(() => { input.style.animation = ''; }, 400);
+    } else {
+      input.classList.remove('error');
+      span.textContent = '';
+    }
+    return ok;
+  };
+  Object.keys(validators).forEach(id => {
+    const input = root.querySelector('#' + id);
+    input.addEventListener('blur', () => validate(input));
+    input.addEventListener('input', () => { if (input.classList.contains('error')) validate(input); });
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let allOk = true;
+    Object.keys(validators).forEach(id => { if (!validate(root.querySelector('#' + id))) allOk = false; });
+    if (!allOk) { const f = form.querySelector('.error'); if (f) f.focus(); return; }
+    const btn = form.querySelector('.form__submit');
+    btn.textContent = 'Message sent';
+    btn.disabled = true;
+    setTimeout(() => {
+      form.reset();
+      btn.textContent = 'Send message';
+      btn.disabled = false;
+      root.querySelectorAll('.form__error').forEach(s => s.textContent = '');
+    }, 2000);
+  });
+}
+
 export const APPS = [
   { id: 'about',      name: 'About',      fragment: 'apps/about.html' },
   { id: 'skills',     name: 'Skills',     fragment: 'apps/skills.html',   init: initSkills },
   { id: 'projects',   name: 'Projects',   fragment: 'apps/projects.html', init: initProjects },
   { id: 'experience', name: 'Experience', fragment: 'apps/experience.html' },
-  { id: 'contact',    name: 'Contact',    fragment: 'apps/contact.html' },
+  { id: 'contact',    name: 'Contact',    fragment: 'apps/contact.html', init: initContact },
 ];
