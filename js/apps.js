@@ -30,6 +30,7 @@ function initProjects(root) {
 
   const modal = root.querySelector('#pmodal');
   const mbody = modal.querySelector('.pmodal__body');
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
   const openModal = (i) => {
     const p = projectsData[i];
     if (!p) return;
@@ -40,8 +41,14 @@ function initProjects(root) {
       `<div class="pmodal__tech">${p.tech.map(t => '<span>' + t + '</span>').join('')}</div>` +
       `<a href="${p.codeUrl}" class="app__btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>`;
     modal.classList.add('open');
+    const closeBtn = modal.querySelector('.pmodal__close');
+    if (closeBtn) closeBtn.focus();
+    document.addEventListener('keydown', onKey);
   };
-  const close = () => modal.classList.remove('open');
+  const close = () => {
+    modal.classList.remove('open');
+    document.removeEventListener('keydown', onKey);
+  };
   root.querySelectorAll('.project-card__view').forEach(btn => {
     btn.addEventListener('click', () => openModal(parseInt(btn.dataset.project, 10)));
   });

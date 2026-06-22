@@ -69,8 +69,8 @@
   position: fixed; bottom: var(--space-md); left: 50%; transform: translateX(-50%); z-index: 900;
   display: flex; gap: var(--space-md); align-items: flex-end;
   padding: 8px 14px; border-radius: 18px;
-  background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.12);
+  background: var(--clr-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--clr-glass-border);
 }
 .dock-icon {
   position: relative; background: none; border: none;

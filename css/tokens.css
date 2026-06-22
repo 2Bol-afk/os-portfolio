@@ -57,6 +57,8 @@
   --clr-tag-bg: #eff6ff;
   --clr-tag-text: #1d4ed8;
   --hero-overlay: rgba(255, 255, 255, 0.9);
+  --clr-glass: rgba(15, 23, 42, 0.06);
+  --clr-glass-border: rgba(15, 23, 42, 0.1);
 }
 
 [data-theme="dark"] {
@@ -80,6 +82,8 @@
   --clr-tag-bg: rgba(59, 130, 246, 0.15);
   --clr-tag-text: #60a5fa;
   --hero-overlay: rgba(10, 14, 26, 0.85);
+  --clr-glass: rgba(255, 255, 255, 0.1);
+  --clr-glass-border: rgba(255, 255, 255, 0.12);
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
