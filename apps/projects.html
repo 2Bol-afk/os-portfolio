@@ -1,0 +1,43 @@
+<div class="app app--projects">
+  <h2 class="app__title">Featured projects</h2>
+  <div class="projects__filter">
+    <button class="projects__filter-btn active" data-filter="all">All</button>
+    <button class="projects__filter-btn" data-filter="backend">Backend</button>
+    <button class="projects__filter-btn" data-filter="frontend">Frontend</button>
+    <button class="projects__filter-btn" data-filter="ai">AI/ML</button>
+    <button class="projects__filter-btn" data-filter="iot">IoT</button>
+  </div>
+  <div class="projects__grid">
+    <div class="project-card" data-category="iot">
+      <div class="project-card__placeholder">DH</div>
+      <div class="project-card__body"><span class="project-card__tag">IoT</span><h3 class="project-card__title">DHT11 Sensor Monitor</h3><p class="project-card__desc">A browser dashboard that reads live temperature and humidity from a DHT11 sensor.</p><button class="project-card__view" data-project="0">View details →</button></div>
+    </div>
+    <div class="project-card" data-category="backend">
+      <div class="project-card__placeholder">AS</div>
+      <div class="project-card__body"><span class="project-card__tag">Backend</span><h3 class="project-card__title">Student Attendance System</h3><p class="project-card__desc">A Django app for tracking student attendance, built as a class requirement.</p><button class="project-card__view" data-project="1">View details →</button></div>
+    </div>
+    <div class="project-card" data-category="backend">
+      <div class="project-card__placeholder">CQ</div>
+      <div class="project-card__body"><span class="project-card__tag">Backend</span><h3 class="project-card__title">Clinic QR System</h3><p class="project-card__desc">A Django app that generates QR codes for a school clinic and exports visit data to Excel.</p><button class="project-card__view" data-project="2">View details →</button></div>
+    </div>
+    <div class="project-card" data-category="frontend">
+      <div class="project-card__placeholder">WD</div>
+      <div class="project-card__body"><span class="project-card__tag">Frontend</span><h3 class="project-card__title">Web Dev Class Project</h3><p class="project-card__desc">A static site built for a web development course requirement.</p><button class="project-card__view" data-project="3">View details →</button></div>
+    </div>
+    <div class="project-card" data-category="ai">
+      <div class="project-card__placeholder">GS</div>
+      <div class="project-card__body"><span class="project-card__tag">AI/ML</span><h3 class="project-card__title">Gesture Squadron — Neural Shooter</h3><p class="project-card__desc">A retro arcade shooter controlled by webcam hand gestures, built for a DICT AI training program.</p><button class="project-card__view" data-project="4">View details →</button></div>
+    </div>
+    <div class="project-card" data-category="ai">
+      <div class="project-card__placeholder">TM</div>
+      <div class="project-card__body"><span class="project-card__tag">AI/ML</span><h3 class="project-card__title">Teachable Machine Classifier</h3><p class="project-card__desc">An image classifier built with Google's Teachable Machine during a DICT AI training program.</p><button class="project-card__view" data-project="5">View details →</button></div>
+    </div>
+  </div>
+  <div class="pmodal" id="pmodal">
+    <div class="pmodal__backdrop" data-close></div>
+    <div class="pmodal__content" role="dialog" aria-modal="true">
+      <button class="pmodal__close" data-close aria-label="Close">&times;</button>
+      <div class="pmodal__body"></div>
+    </div>
+  </div>
+</div>
