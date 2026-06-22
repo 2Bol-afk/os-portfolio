@@ -1,3 +1,4 @@
+import { initTheme } from './theme.js';
 import { startClock } from './clock.js';
 import { APPS } from './apps.js';
 import { openApp } from './window-manager.js';
@@ -32,6 +33,7 @@ function boot() {
   reduce ? reveal() : setTimeout(reveal, 1500);
 }
 
+initTheme();
 startClock();
 renderIcons();
 boot();
