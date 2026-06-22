@@ -1,0 +1,52 @@
+/* Boot screen */
+.boot {
+  position: fixed; inset: 0; z-index: 5000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-xl);
+  background: var(--clr-bg);
+  transition: opacity 0.5s ease;
+}
+.boot--done { opacity: 0; pointer-events: none; }
+.boot__logo {
+  font-family: var(--ff-display); font-weight: var(--fw-800);
+  font-size: 4rem; color: var(--clr-accent); letter-spacing: -0.05em;
+}
+.boot__bar { width: 180px; height: 4px; background: var(--clr-border); border-radius: var(--radius-full); overflow: hidden; }
+.boot__bar-fill { height: 100%; width: 0; background: var(--clr-accent); border-radius: var(--radius-full); animation: bootFill 1.4s var(--ease-transition) forwards; }
+@keyframes bootFill { to { width: 100%; } }
+
+/* Menu bar */
+.menubar {
+  position: fixed; top: 0; left: 0; right: 0; height: 32px; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--space-md);
+  background: var(--clr-nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--clr-border);
+  font-size: 0.8rem; color: var(--clr-text);
+}
+.menubar__group { display: flex; align-items: center; gap: var(--space-md); }
+.menubar__logo { color: var(--clr-accent); }
+.menubar__app { font-weight: var(--fw-700); }
+.menubar__menu { color: var(--clr-text-secondary); }
+.menubar__clock { font-variant-numeric: tabular-nums; color: var(--clr-text-secondary); }
+.menubar__theme { background: none; border: none; display: flex; align-items: center; }
+
+/* theme toggle icon (ported from original lines 182-186) */
+.theme-toggle__icon { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--clr-text); position: relative; }
+.theme-toggle__icon::before { content: ''; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--clr-bg); top: -3px; right: -3px; transition: all var(--transition-base); }
+[data-theme="dark"] .theme-toggle__icon { border-color: var(--clr-accent); background: var(--clr-accent); }
+[data-theme="dark"] .theme-toggle__icon::before { transform: translate(5px, 5px); background: var(--clr-bg-alt); }
+
+/* Desktop */
+.desktop {
+  position: fixed; inset: 32px 0 0 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, var(--clr-accent-glow) 0%, transparent 55%),
+    linear-gradient(135deg, var(--clr-bg-alt), var(--clr-bg));
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot__bar-fill { animation: none; width: 100%; }
+  .boot { transition: none; }
+}
