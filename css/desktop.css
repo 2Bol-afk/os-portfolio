@@ -46,7 +46,59 @@
   overflow: hidden;
 }
 
+/* Desktop icons (top-right column) */
+.desktop__icons {
+  position: absolute; top: var(--space-lg); right: var(--space-lg);
+  display: flex; flex-direction: column; gap: var(--space-lg); align-items: center;
+}
+.desktop-icon {
+  background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: 76px; color: var(--clr-text); transition: transform var(--transition-fast);
+}
+.desktop-icon__tile {
+  width: 56px; height: 56px; border-radius: 14px; background: var(--clr-accent); color: #fff;
+  display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md);
+}
+.desktop-icon__glyph { width: 30px; height: 30px; }
+.desktop-icon__label { font-size: 0.75rem; font-weight: var(--fw-500); }
+.desktop-icon:hover { transform: translateY(-2px); }
+.desktop-icon:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 4px; border-radius: 8px; }
+
+/* Dock (floating, bottom-center) */
+.dock {
+  position: fixed; bottom: var(--space-md); left: 50%; transform: translateX(-50%); z-index: 900;
+  display: flex; gap: var(--space-md); align-items: flex-end;
+  padding: 8px 14px; border-radius: 18px;
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.dock-icon {
+  position: relative; background: none; border: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform var(--transition-base) var(--ease-micro);
+}
+.dock-icon__tile {
+  width: 44px; height: 44px; border-radius: 11px; background: var(--clr-accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+.dock-icon__glyph { width: 24px; height: 24px; }
+.dock-icon__label {
+  position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%);
+  background: var(--clr-bg-card); border: 1px solid var(--clr-border); color: var(--clr-text);
+  font-size: 0.75rem; font-weight: var(--fw-600); padding: 4px 10px; border-radius: 7px;
+  white-space: nowrap; box-shadow: var(--shadow-md);
+  opacity: 0; pointer-events: none; transition: opacity var(--transition-fast);
+}
+.dock-icon__label::after {
+  content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border: 5px solid transparent; border-top-color: var(--clr-bg-card);
+}
+.dock-icon:hover { transform: translateY(-8px) scale(1.12); }
+.dock-icon:hover .dock-icon__label { opacity: 1; }
+.dock-icon:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 12px; }
+
 @media (prefers-reduced-motion: reduce) {
   .boot__bar-fill { animation: none; width: 100%; }
   .boot { transition: none; }
+  .dock-icon, .desktop-icon { transition: none; }
 }
